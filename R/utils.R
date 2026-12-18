@@ -1,6 +1,5 @@
 #' Bio-Formats Version Number
 #' @export
-#' @template author
 #' @describeIn RBioFormats Provides the version of the Bio-Formats library embedded in the package.
 #' @return A character string containing the Bio-Formats library version.
 #' @examples

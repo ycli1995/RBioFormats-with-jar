@@ -37,15 +37,19 @@ exportMethods(seriesCount)
 exportMethods(show)
 import(rJava)
 importClassesFrom(EBImage,Image)
-importFrom(EBImage,Color)
-importFrom(EBImage,Image)
-importFrom(EBImage,as.Image)
-importFrom(EBImage,normalize)
-importFrom(methods,"slot<-")
-importFrom(methods,as)
-importFrom(methods,callNextMethod)
-importFrom(methods,is)
-importFrom(methods,slot)
+importFrom(EBImage,
+  Color,
+  Image,
+  as.Image,
+  normalize
+)
+importFrom(methods,
+  "slot<-",
+  as,
+  callNextMethod,
+  is,
+  slot
+)
 importFrom(stats,setNames)
 importMethodsFrom(S4Vectors,"metadata<-")
 importMethodsFrom(S4Vectors,metadata)

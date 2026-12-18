@@ -4,22 +4,24 @@
 }
 
 .onLoad <- function(lib, pkg) {
-  ## check whether called on a source package directory which has a different
-  ## path to .jar files compared to the installed package (this workaround is
-  ## needed, e.g., to run devtools::test)
-  pkg_dir <- file.path(lib, pkg)
-  installed <- getwd() != pkg_dir
+  pkg_dir <- .pkg_dir(lib, pkg)
+
+  ## the jars are kept in inst/java within a source package directory, but in
+  ## java within an installed package (this workaround is needed, e.g., to run
+  ## devtools::load_all or devtools::document)
+  src_dir <- file.path(pkg_dir, "inst", "java")
+  installed <- !dir.exists(src_dir)
 
   jar_dir <-
     if (installed)
       file.path(pkg_dir, "java")
     else
-      jar_dir = file.path(pkg_dir, "inst", "java")
+      src_dir
 
   bf_ver <- read.dcf(file.path(pkg_dir, "DESCRIPTION"), "BioFormats")
-  bf_jar <- .bioformats_jar_dst(bf_ver)
 
-  .get_bioformats(bf_ver, bf_jar)
+  ## the Bio-Formats Java library is shipped with the package, no download
+  bf_jar <- .bioformats_jar(bf_ver, jar_dir)
 
   jars =
     if (installed)
@@ -32,38 +34,51 @@
   .init_formattools()
 }
 
-.get_bioformats <- function(ver, bf_jar){
-  bf_url <- .bioformats_jar_url(ver)
+## Locate the package directory
+## The namespace path is used first, because a development checkout may live in
+## a directory whose name differs from the package name (e.g. a
+## 'RBioFormats-with-jar' clone), in which case file.path(lib, pkg) is bogus
+.pkg_dir <- function(lib, pkg){
+  candidates <- c(
+    tryCatch(getNamespaceInfo(asNamespace(pkg), "path"), error = function(e) ""),
+    file.path(lib, pkg),
+    getwd()
+  )
 
-  if ( !file.exists(bf_jar) ) {
-    # The default for timing out the file download is 60s
-    # Temporarily increase it if this is the case
-    orig_timeout <- getOption("timeout")
-    options(timeout = max(100, orig_timeout))
-    tryCatch(utils::download.file(bf_url, bf_jar, mode = "wb", quiet = FALSE),
-             error = function(e) {
-               file.remove(bf_jar)
-               stop(
-                 "Failed to download Bio-Formats Java library.\n  Check your internet connection and try again. Consider setting the environment variable R_DEFAULT_INTERNET_TIMEOUT to a value higher than 100.",
-                 call.=FALSE)
-             },
-    finally=options(timeout = orig_timeout)
-    )
+  for (dir in candidates) {
+    if ( nzchar(dir) && file.exists(file.path(dir, "DESCRIPTION")) )
+      return(dir)
   }
+
+  stop(
+    sprintf("cannot locate the DESCRIPTION file of package '%s'; tried: %s",
+            pkg, paste(candidates, collapse = ", ")),
+    call.=FALSE)
 }
 
-.bioformats_jar_url <- function (ver) {
-  url_template <- "https://downloads.openmicroscopy.org/bio-formats/%s/artifacts/%s"
-  jar <- "bioformats_package.jar"
-  sprintf(url_template, ver, jar)
+## Locate the Bio-Formats Java library bundled in the package java directory
+.bioformats_jar <- function(ver, jar_dir){
+  bf_jar <- .bioformats_jar_dst(ver, jar_dir)
+
+  if ( file.exists(bf_jar) )
+    return(bf_jar)
+
+  ## fall back to any bundled Bio-Formats jar, in case the version recorded in
+  ## DESCRIPTION is out of sync with the bundled file name
+  candidates <- list.files(jar_dir, pattern = "^bioformats_package.*\\.jar$",
+                           full.names = TRUE)
+
+  if ( !length(candidates) )
+    stop(
+      sprintf("Bio-Formats Java library not found in '%s'.\n  The jar is expected to be bundled with the package; reinstall the package to restore it.", jar_dir),
+      call.=FALSE)
+
+  candidates[[1L]]
 }
 
-.bioformats_jar_dst <- function(ver) {
+.bioformats_jar_dst <- function(ver, jar_dir = "java") {
   jar_filename <- sprintf("bioformats_package_%s.jar", ver)
-  cache_dir <- tools::R_user_dir("RBioFormats", which = "cache")
-  if (!dir.exists(cache_dir))
-    dir.create(cache_dir, recursive = TRUE)
-  file.path(cache_dir, jar_filename)
+  file.path(jar_dir, jar_filename)
 }
 
 .init_formattools <- function() {

@@ -25,7 +25,6 @@ Collate: 'ImageMetadata.R' 'AnnotatedImage.R' 'RBioFormats.R'
         'metadataAccessors.R' 'mockFile.R' 'read.image.R'
         'read.metadata.R' 'read.omexml.R' 'utils.R' 'write.image.R'
         'zzz.R'
-RoxygenNote: 7.2.3
 git_url: https://git.bioconductor.org/packages/RBioFormats
 git_branch: RELEASE_3_24
 git_last_commit: 35be69a
@@ -38,3 +37,4 @@ Author: Andrzej Oleś [aut, cre] (ORCID:
     <https://orcid.org/0000-0003-0285-2787>),
   John Lee [ctb] (ORCID: <https://orcid.org/0000-0001-5884-4247>)
 Maintainer: Andrzej Oleś <andrzej.oles@gmail.com>
+Config/roxygen2/version: 8.1.0

@@ -2,6 +2,7 @@
 % Please edit documentation in R/RBioFormats.R, R/utils.R
 \docType{package}
 \name{RBioFormats}
+\alias{RBioFormats-package}
 \alias{RBioFormats}
 \alias{BioFormats.version}
 \title{R Interface to Bio-Formats}
@@ -25,6 +26,25 @@ BioFormats.version()
 \references{
 \href{http://www.openmicroscopy.org/bio-formats}{Bio-Formats website}
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/aoles/RBioFormats}
+  \item Report bugs at \url{https://github.com/aoles/RBioFormats/issues}
+}
+
+}
 \author{
-Andrzej Oleś <\email{andrzej.oles@gmail.com}>, 2014-2023
+\strong{Maintainer}: Andrzej Oleś \email{andrzej.oles@gmail.com} (\href{https://orcid.org/0000-0003-0285-2787}{ORCID})
+
+Authors:
+\itemize{
+  \item Andrzej Oleś \email{andrzej.oles@gmail.com} (\href{https://orcid.org/0000-0003-0285-2787}{ORCID})
+}
+
+Other contributors:
+\itemize{
+  \item John Lee (\href{https://orcid.org/0000-0001-5884-4247}{ORCID}) [contributor]
+}
+
 }
