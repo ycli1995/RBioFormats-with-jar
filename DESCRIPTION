@@ -1,0 +1,40 @@
+Package: RBioFormats
+Version: 1.14.0
+BioFormats: 7.3.0
+Title: R interface to Bio-Formats
+Description: An R package which interfaces the OME Bio-Formats Java library to
+    allow reading of proprietary microscopy image data and metadata.
+Encoding: UTF-8
+Authors@R: 
+    c(person("Andrzej", "Oleś", role = c("aut", "cre"),
+        email = "andrzej.oles@gmail.com",
+        comment = c(ORCID = "0000-0003-0285-2787")
+    ),
+    person("John", "Lee", role = c("ctb"),
+        comment = c(ORCID = "0000-0001-5884-4247")
+    ))
+biocViews: DataImport
+URL: https://github.com/aoles/RBioFormats
+BugReports: https://github.com/aoles/RBioFormats/issues
+Imports: EBImage, methods, rJava (>= 0.9-6), S4Vectors, stats
+Suggests: BiocStyle, knitr, testthat, xml2
+SystemRequirements: Java (>= 1.7)
+License: GPL-3
+VignetteBuilder: knitr
+Collate: 'ImageMetadata.R' 'AnnotatedImage.R' 'RBioFormats.R'
+        'metadataAccessors.R' 'mockFile.R' 'read.image.R'
+        'read.metadata.R' 'read.omexml.R' 'utils.R' 'write.image.R'
+        'zzz.R'
+RoxygenNote: 7.2.3
+git_url: https://git.bioconductor.org/packages/RBioFormats
+git_branch: RELEASE_3_24
+git_last_commit: 35be69a
+git_last_commit_date: 2026-11-23
+Repository: Bioconductor 3.24
+Date/Publication: 2026-11-23
+NeedsCompilation: no
+Packaged: 2026-11-24 09:18:00 UTC; biocbuild
+Author: Andrzej Oleś [aut, cre] (ORCID:
+    <https://orcid.org/0000-0003-0285-2787>),
+  John Lee [ctb] (ORCID: <https://orcid.org/0000-0001-5884-4247>)
+Maintainer: Andrzej Oleś <andrzej.oles@gmail.com>
